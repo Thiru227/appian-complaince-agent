@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Policy Agent - Compliance Engine</title>
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/animations.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Policy Compliance Engine</h1>
+            <p class="subtitle">Citation-Verified Decision System</p>
+            <nav>
+                <a href="/" class="active">Case Query</a>
+                <a href="/admin">Admin Panel</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="query-section">
+                <h2>Enter Case Information</h2>
+                <form id="caseForm">
+                    <div class="form-group">
+                        <label for="claimType">Claim Type</label>
+                        <input type="text" id="claimType" name="claimType" required placeholder="e.g., Maternity Coverage">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state" required placeholder="e.g., Tamil Nadu">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="policyCategory">Policy Category</label>
+                        <input type="text" id="policyCategory" name="policyCategory" required placeholder="e.g., Health Insurance">
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Analyze Policy</span>
+                        <span class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+            </section>
+
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div class="intent-box">
+                    <h3>Decision Question</h3>
+                    <p id="intentText"></p>
+                </div>
+
+                <div class="primary-decision-box">
+                    <div class="decision-header">
+                        <h2>Primary Decision</h2>
+                        <div id="verificationBadge" class="verification-badge"></div>
+                    </div>
+                    
+                    <div class="decision-answer">
+                        <h3>Answer</h3>
+                        <p id="decisionAnswer"></p>
+                    </div>
+
+                    <div class="decision-justification">
+                        <h3>Justification</h3>
+                        <p id="decisionJustification"></p>
+                    </div>
+
+                    <div class="decision-citations">
+                        <h3>Citations</h3>
+                        <ul id="decisionCitations"></ul>
+                    </div>
+                </div>
+
+                <div class="supporting-context-box">
+                    <div class="context-header" onclick="toggleContext()">
+                        <h3>Supporting Context</h3>
+                        <span id="contextToggle" class="toggle-icon">▼</span>
+                    </div>
+                    <div id="contextContent" class="context-content" style="display: none;">
+                        <div id="supportingContextList"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

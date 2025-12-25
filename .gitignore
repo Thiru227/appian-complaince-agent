@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# Databases / Vector stores
+chroma_db/
+database/
+
+# Uploads (optional – comment if you want PDFs tracked)
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db

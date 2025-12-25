@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Policy Agent - Conversational Mode</title>
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/animations.css">
+    <link rel="stylesheet" href="/static/css/chat.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Policy Compliance Engine</h1>
+            <p class="subtitle">Conversational Interface</p>
+            <nav>
+                <a href="/">Manual Mode</a>
+                <a href="/chat" class="active">Conversational Mode</a>
+                <a href="/admin">Admin Panel</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        <p><strong>Welcome to Conversational Mode!</strong></p>
+                        <p>Ask me questions in natural language, such as:</p>
+                        <ul>
+                            <li>"Is maternity coverage available in the first year in Tamil Nadu for health insurance?"</li>
+                            <li>"What's the waiting period for dental claims in California?"</li>
+                            <li>"Can I file a property damage claim in Texas under auto insurance?"</li>
+                        </ul>
+                        <p>I'll automatically extract the context and provide policy-grounded answers.</p>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <form id="chatForm">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Ask me about policy coverage..."
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="btn-send">
+                            <span class="btn-text">Send</span>
+                            <span class="loader" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>

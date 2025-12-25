@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Policy Agent - Admin Panel</title>
+    <link rel="stylesheet" href="/static/css/theme.css">
+    <link rel="stylesheet" href="/static/css/animations.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Policy Management</h1>
+            <p class="subtitle">Upload and Manage Policy Documents</p>
+            <nav>
+                <a href="/">Case Query</a>
+                <a href="/admin" class="active">Admin Panel</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <h2>Upload Policy Document</h2>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="policy_name">Policy Name</label>
+                        <input type="text" id="policy_name" name="policy_name" required placeholder="e.g., Commercial Auto Insurance Policy">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="policy_version">Policy Version</label>
+                        <input type="text" id="policy_version" name="policy_version" required placeholder="e.g., 2024.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Brief description of this policy document"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="file">PDF Document</label>
+                        <input type="file" id="file" name="file" accept=".pdf" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <span class="btn-text">Upload Policy</span>
+                        <span class="loader" style="display: none;"></span>
+                    </button>
+                </form>
+
+                <div id="uploadStatus" class="status-message" style="display: none;"></div>
+            </section>
+
+            <section class="documents-section">
+                <h2>Uploaded Documents</h2>
+                <button id="refreshDocs" class="btn-secondary">Refresh List</button>
+                <div id="documentsList" class="documents-list">
+                    <p class="loading-text">Loading documents...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const uploadForm = document.getElementById('uploadForm');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const documentsList = document.getElementById('documentsList');
+        const refreshBtn = document.getElementById('refreshDocs');
+
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = uploadForm.querySelector('button[type="submit"]');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const loader = submitBtn.querySelector('.loader');
+            
+            btnText.style.display = 'none';
+            loader.style.display = 'inline-block';
+            submitBtn.disabled = true;
+            uploadStatus.style.display = 'none';
+
+            const formData = new FormData(uploadForm);
+
+            try {
+                const response = await fetch('/api/admin/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    uploadStatus.className = 'status-message success';
+                    uploadStatus.textContent = `✓ ${data.message} (${data.chunks_created} chunks created)`;
+                    uploadForm.reset();
+                    loadDocuments();
+                } else {
+                    uploadStatus.className = 'status-message error';
+                    uploadStatus.textContent = `✗ Error: ${data.error}`;
+                }
+            } catch (error) {
+                uploadStatus.className = 'status-message error';
+                uploadStatus.textContent = `✗ Upload failed: ${error.message}`;
+            } finally {
+                btnText.style.display = 'inline';
+                loader.style.display = 'none';
+                submitBtn.disabled = false;
+                uploadStatus.style.display = 'block';
+            }
+        });
+
+        async function loadDocuments() {
+            try {
+                const response = await fetch('/api/admin/documents');
+                const data = await response.json();
+
+                if (data.documents && data.documents.length > 0) {
+                    documentsList.innerHTML = data.documents.map(doc => `
+                        <div class="document-card">
+                            <h3>${doc.policy_name}</h3>
+                            <p class="version">Version: ${doc.policy_version}</p>
+                            <p class="description">${doc.description || 'No description'}</p>
+                            <p class="meta">Chunks: ${doc.total_chunks} | File: ${doc.filename}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    documentsList.innerHTML = '<p class="empty-state">No documents uploaded yet</p>';
+                }
+            } catch (error) {
+                documentsList.innerHTML = '<p class="error-text">Error loading documents</p>';
+            }
+        }
+
+        refreshBtn.addEventListener('click', loadDocuments);
+        loadDocuments();
+    </script>
+</body>
+</html>
+
+
