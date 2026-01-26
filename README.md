@@ -1,6 +1,7 @@
 # Appian Policy Compliance Agent
 
 An enterprise-grade, context-aware RAG system for policy compliance and case management.
+Built for a Potential Hackathon statement 
 
 ## Features
 - Context-aware policy retrieval
